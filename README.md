@@ -1,62 +1,100 @@
-# 👨‍💻 Omar Mahmoud Hassani - Personal Portfolio
+# 👨‍💻 Omar Mahmoud Hassani — Personal Portfolio
 
-Welcome to my personal developer portfolio! Built with modern web technologies and bundled using **Vite**, this website serves as an interactive platform showcasing my work as an **Informatics Engineer & Backend Developer** specializing in .NET Core, C#, Clean Architecture, and enterprise software solutions.
+Personal portfolio of **Omar Hassani**, a Back-End .NET Developer building scalable Web APIs with ASP.NET Core, C#, Entity Framework and SQL Server.
 
----
-
-## 🚀 Key Features
-
-- ⚡ **Lightning Fast**: Built on top of **Vite** for optimized build speeds and instant hot module replacement (HMR).
-- 📱 **Fully Responsive Layout**: Seamless experience across mobile, tablet, and desktop devices using CSS Grid/Flexbox.
-- 🎨 **Modern & Interactive UI**: Clean design system with subtle CSS animations and custom UI components.
-- 💼 **Featured Projects Section**: Deep-dives into key applications (e.g., *AutoHub.API*, *LogiChain*, *MEDCare*).
-- 📄 **Dynamic CV & Contact Form**: Embedded resume viewer and interactive contact methods.
+🔗 **Live site:** [omar-hassani-portfolio.netlify.app](https://omar-hassani-portfolio.netlify.app/)
 
 ---
 
-## 🛠️ Tech Stack & Tooling
+## 🚀 Features
 
-- **Core Technologies**: HTML5, Modern CSS3 (Custom Properties / Flexbox / Grid), JavaScript (ES6+)
-- **Build Tool / Bundler**: [Vite](https://vitejs.dev/)
-- **Icons & Styling**: FontAwesome / Bootstrap Icons, Google Fonts
-- **Deployment**: GitHub Pages / Netlify / Vercel
+- 🌐 **Arabic / English**: one-click language switch with full right-to-left (RTL) layout; the choice is remembered.
+- 🌗 **Dark / Light mode**: elegant ink and ivory themes with a champagne-gold accent, also remembered between visits.
+- 💼 **Projects from GitHub**: featured cards for public repositories (e.g. *AutoHub.API*, *LogiChain*, *MedCareCore*, *CarSellingAndRental*) with tech tags and direct repo links.
+- 📄 **Downloadable CV**: one-click download from the hero and contact sections.
+- 📱 **Fully responsive**: works on mobile, tablet and desktop, with a mobile navigation menu.
+- ✨ **Subtle animations**: scroll-in transitions powered by Framer Motion.
 
 ---
 
-## ⚙️ Development & Local Setup
+## 🛠️ Tech Stack
+
+| Area | Tools |
+|---|---|
+| UI | [React 19](https://react.dev/) |
+| Styling | [Tailwind CSS 3](https://tailwindcss.com/) with CSS custom properties for theming |
+| Animation | [Framer Motion](https://www.framer.com/motion/) |
+| Icons | [Lucide](https://lucide.dev/) |
+| Fonts | Google Fonts: Instrument Serif, Inter, IBM Plex Sans Arabic, JetBrains Mono |
+| Build tool | [Vite](https://vitejs.dev/) |
+| Linting | ESLint |
+
+---
+
+## ⚙️ Local Setup
 
 ### Prerequisites
 
-Make sure you have **Node.js** (v18 or higher) and **npm** installed on your machine.
+- **Node.js** 20.19+ or 22.12+ (required by Vite)
+- **npm**
 
 ### Installation
 
-1. **Clone the repository:**
+1. **Clone the repository**
 
-Install dependencies:
-
-Bash
-npm install
-Start the local development server:
-
-Bash
-npm run dev
-Open your browser and navigate to the local server URL provided in the terminal (usually http://localhost:5173).
-
-Build for production:
-
-Bash
-npm run build
-The compiled static files will be generated inside the dist/ directory, ready for deployment.
-
-👨‍💻 Author
-Omar Mahmoud Hassani
-
-Software Engineer | .NET Backend Developer
-
-Location: Hama, Syria
-
-Freelance: Upwork Software Developer
    ```bash
-   git clone [https://github.com/YOUR_USERNAME/portfolio.git](https://github.com/YOUR_USERNAME/portfolio.git)
+   git clone https://github.com/Omar-Hassani/portfolio.git
    cd portfolio
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**
+
+   ```bash
+   npm run dev
+   ```
+
+   Then open the URL shown in the terminal (usually <http://localhost:5173>).
+
+### Available scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server with hot reload |
+| `npm run build` | Build for production into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+
+---
+
+## 📁 Project Structure
+
+```
+├── public/
+│   └── Omar-Hassani-CV.pdf   # CV served for download
+├── src/
+│   ├── App.jsx               # Page layout and components
+│   ├── data.js               # All content (English + Arabic): profile, skills, projects
+│   ├── index.css             # Theme colors (light/dark) and RTL typography
+│   └── main.jsx              # Entry point
+├── index.html
+└── tailwind.config.js
+```
+
+To update the site's text or projects, edit **`src/data.js`**. Each text field has an `en` and an `ar` version.
+
+---
+
+## 👨‍💻 Author
+
+**Omar Mahmoud Hassani**: Software Engineer | .NET Backend Developer
+
+- 📍 Hama, Syria
+- 💼 Freelance .NET Developer on Upwork
+- GitHub: [@Omar-Hassani](https://github.com/Omar-Hassani)
+- LinkedIn: [omar-hassany](https://www.linkedin.com/in/omar-hassany-261628289)

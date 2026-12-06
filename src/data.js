@@ -15,6 +15,8 @@ export const ui = {
     downloadCv: 'Download CV',
     githubProfile: 'GitHub Profile',
     linkedinProfile: 'LinkedIn Profile',
+    whatsapp: 'Chat on WhatsApp',
+    whatsappGreeting: 'Hello Omar, I came across your portfolio and would like to get in touch.',
     publicRepos: 'Public repositories',
     remote: 'Remote friendly',
     about: { eyebrow: 'About', title: 'Building the systems behind the screen.' },
@@ -49,6 +51,8 @@ export const ui = {
     downloadCv: 'تحميل السيرة الذاتية',
     githubProfile: 'حسابي على GitHub',
     linkedinProfile: 'حسابي على LinkedIn',
+    whatsapp: 'تواصل عبر واتساب',
+    whatsappGreeting: 'مرحباً عمر، اطلعت على موقعك الشخصي وأودّ التواصل معك.',
     publicRepos: 'مستودع عام',
     remote: 'متاح للعمل عن بُعد',
     about: { eyebrow: 'نبذة', title: 'أبني الأنظمة التي تعمل خلف الشاشة.' },
@@ -83,6 +87,7 @@ export const profile = {
   status: { en: 'Freelance · Open to work', ar: 'عمل حر · متاح للعمل' },
   github: 'https://github.com/Omar-Hassani',
   linkedin: 'https://www.linkedin.com/in/omar-hassany-261628289',
+  whatsapp: '963962525809', // +963 962 525 809, digits only for wa.me
   cv: '/Omar-Hassani-CV.pdf',
   intro: {
     en: '.NET Backend Developer with experience building scalable web APIs and enterprise-grade applications using ASP.NET Core, Entity Framework, SQL Server, and modern software architecture principles.',

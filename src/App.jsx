@@ -4,7 +4,7 @@ import {
   Sun, Moon, Download, ArrowUpRight, MapPin, Menu, X,
   Server, Database, ShieldCheck, Wrench, FolderGit2,
 } from 'lucide-react';
-import { profile, skillGroups, githubProjects, otherProjects, earlyRepos } from './data';
+import { ui, profile, skillGroups, githubProjects, otherProjects, earlyRepos } from './data';
 
 const icons = { Server, Database, ShieldCheck, Wrench };
 
@@ -34,12 +34,7 @@ const fadeUp = {
   transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
 };
 
-const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#contact', label: 'Contact' },
-];
+const navKeys = ['about', 'skills', 'projects', 'contact'];
 
 function SectionHeader({ index, eyebrow, title, subtitle }) {
   return (
@@ -57,7 +52,7 @@ function SectionHeader({ index, eyebrow, title, subtitle }) {
 
 function Tag({ children }) {
   return (
-    <span className="rounded-full border border-line bg-raised/60 px-3 py-1 text-xs font-medium text-muted">
+    <span dir="ltr" className="rounded-full border border-line bg-raised/60 px-3 py-1 text-xs font-medium text-muted">
       {children}
     </span>
   );
@@ -77,19 +72,45 @@ function ButtonLink({ href, children, variant = 'ghost', ...rest }) {
   );
 }
 
+const readStored = (key, fallback) => {
+  try {
+    return localStorage.getItem(key) || fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+const store = (key, value) => {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* storage unavailable */
+  }
+};
+
 export default function Portfolio() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const [lang, setLang] = useState(() => (readStored('lang', 'en') === 'ar' ? 'ar' : 'en'));
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  const t = ui[lang];
+  const tr = (v) => (v && typeof v === 'object' ? v[lang] : v);
+  const [firstName, ...rest] = tr(profile.name).split(' ');
+  const lastName = rest.join(' ');
+
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
-    try {
-      localStorage.setItem('theme', dark ? 'dark' : 'light');
-    } catch {
-      /* storage unavailable */
-    }
+    store('theme', dark ? 'dark' : 'light');
   }, [dark]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = lang === 'ar' ? 'عمر حساني — مطوّر Backend' : 'Omar Hassani — .NET Backend Developer';
+    store('lang', lang);
+  }, [lang]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -99,6 +120,16 @@ export default function Portfolio() {
   }, []);
 
   const external = { target: '_blank', rel: 'noopener noreferrer' };
+  const toggleLang = () => setLang((l) => (l === 'en' ? 'ar' : 'en'));
+
+  const aboutCards = [
+    { key: 'en', dir: 'ltr', heading: 'About me', text: profile.aboutEn, cls: '' },
+    { key: 'ar', dir: 'rtl', heading: 'نبذة مختصرة', text: profile.aboutAr, cls: 'font-arabic' },
+  ];
+  if (lang === 'ar') aboutCards.reverse();
+
+  const iconBtn =
+    'flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition hover:border-accent hover:text-accent';
 
   return (
     <div className="min-h-screen bg-bg text-ink">
@@ -110,33 +141,36 @@ export default function Portfolio() {
       >
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <a href="#top" className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-accent/60 font-display text-lg text-accent">
+            <span
+              dir="ltr"
+              className="keep-latin flex h-9 w-9 items-center justify-center rounded-full border border-accent/60 font-display text-lg text-accent"
+            >
               {profile.initials}
             </span>
-            <span className="text-sm font-semibold tracking-wide">{profile.name}</span>
+            <span className="text-sm font-semibold tracking-wide">{tr(profile.name)}</span>
           </a>
 
           <div className="hidden items-center gap-8 md:flex">
-            {navLinks.map((l) => (
-              <a key={l.href} href={l.href} className="text-sm text-muted transition hover:text-ink">
-                {l.label}
+            {navKeys.map((k) => (
+              <a key={k} href={`#${k}`} className="text-sm text-muted transition hover:text-ink">
+                {t.nav[k]}
               </a>
             ))}
           </div>
 
           <div className="flex items-center gap-2">
             <button
-              onClick={() => setDark((d) => !d)}
-              aria-label="Toggle theme"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition hover:border-accent hover:text-accent"
+              onClick={toggleLang}
+              aria-label={t.langLabel}
+              title={t.langLabel}
+              className={`${iconBtn} w-auto min-w-9 px-3 text-xs font-semibold`}
             >
+              <span className={lang === 'en' ? 'font-arabic text-sm' : ''}>{t.langButton}</span>
+            </button>
+            <button onClick={() => setDark((d) => !d)} aria-label={t.themeLabel} className={iconBtn}>
               {dark ? <Sun size={16} /> : <Moon size={16} />}
             </button>
-            <button
-              onClick={() => setMenuOpen((o) => !o)}
-              aria-label="Menu"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted md:hidden"
-            >
+            <button onClick={() => setMenuOpen((o) => !o)} aria-label={t.menuLabel} className={`${iconBtn} md:hidden`}>
               {menuOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
           </div>
@@ -145,14 +179,9 @@ export default function Portfolio() {
         {menuOpen && (
           <div className="border-t border-line bg-bg/95 backdrop-blur-xl md:hidden">
             <div className="mx-auto flex max-w-6xl flex-col px-6 py-4">
-              {navLinks.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="py-3 text-sm text-muted hover:text-ink"
-                >
-                  {l.label}
+              {navKeys.map((k) => (
+                <a key={k} href={`#${k}`} onClick={() => setMenuOpen(false)} className="py-3 text-sm text-muted hover:text-ink">
+                  {t.nav[k]}
                 </a>
               ))}
             </div>
@@ -166,7 +195,7 @@ export default function Portfolio() {
         <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[480px] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
 
         <div className="relative mx-auto grid min-h-screen max-w-6xl items-center gap-16 px-6 pb-20 pt-32 lg:grid-cols-[1.4fr_1fr]">
-          <div>
+          <div key={lang}>
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -177,17 +206,16 @@ export default function Portfolio() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              {profile.status}
+              {tr(profile.status)}
             </motion.div>
 
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="font-display text-6xl leading-[1.02] tracking-tight md:text-8xl"
+              className="font-display text-6xl leading-[1.1] tracking-tight md:text-8xl"
             >
-              {profile.name.split(' ')[0]}{' '}
-              <span className="italic text-accent">{profile.name.split(' ')[1]}</span>
+              {firstName} <span className="italic text-accent">{lastName}</span>
             </motion.h1>
 
             <motion.p
@@ -196,7 +224,7 @@ export default function Portfolio() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="mt-6 font-mono text-sm uppercase tracking-[0.18em] text-muted"
             >
-              {profile.role}
+              {tr(profile.role)}
             </motion.p>
 
             <motion.p
@@ -205,7 +233,7 @@ export default function Portfolio() {
               transition={{ duration: 0.7, delay: 0.3 }}
               className="mt-6 max-w-xl text-lg leading-relaxed text-muted"
             >
-              {profile.intro}
+              {tr(profile.intro)}
             </motion.p>
 
             <motion.div
@@ -215,10 +243,10 @@ export default function Portfolio() {
               className="mt-10 flex flex-wrap gap-3"
             >
               <ButtonLink href="#projects" variant="primary">
-                View projects <ArrowUpRight size={16} />
+                {t.viewProjects} <ArrowUpRight size={16} />
               </ButtonLink>
               <ButtonLink href={profile.cv} download>
-                <Download size={16} /> Download CV
+                <Download size={16} /> {t.downloadCv}
               </ButtonLink>
               <ButtonLink href={profile.github} {...external}>
                 <GithubIcon size={16} /> GitHub
@@ -229,14 +257,14 @@ export default function Portfolio() {
             </motion.div>
           </div>
 
-          {/* Code card */}
+          {/* Code card (always English / LTR) */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.35 }}
             className="hidden lg:block"
           >
-            <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/10">
+            <div dir="ltr" className="overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/10">
               <div className="flex items-center gap-2 border-b border-line px-5 py-3">
                 <span className="h-2.5 w-2.5 rounded-full bg-line" />
                 <span className="h-2.5 w-2.5 rounded-full bg-line" />
@@ -247,9 +275,9 @@ export default function Portfolio() {
                 <code>
                   <span className="text-accent">public class</span> <span className="text-ink">Developer</span>
                   {'\n{\n'}
-                  {'  '}<span className="text-accent">string</span> Name = <span className="text-emerald-600 dark:text-emerald-400">"{profile.name}"</span>;
+                  {'  '}<span className="text-accent">string</span> Name = <span className="text-emerald-600 dark:text-emerald-400">"{profile.name.en}"</span>;
                   {'\n'}
-                  {'  '}<span className="text-accent">string</span> Base = <span className="text-emerald-600 dark:text-emerald-400">"{profile.location}"</span>;
+                  {'  '}<span className="text-accent">string</span> Base = <span className="text-emerald-600 dark:text-emerald-400">"{profile.location.en}"</span>;
                   {'\n'}
                   {'  '}<span className="text-accent">string</span>[] Stack =
                   {'\n'}
@@ -267,14 +295,14 @@ export default function Portfolio() {
 
             <div className="mt-4 grid grid-cols-2 gap-4">
               <div className="rounded-2xl border border-line bg-surface p-5">
-                <div className="font-display text-4xl text-accent">{profile.publicRepos}</div>
-                <div className="mt-1 text-xs uppercase tracking-wider text-muted">Public repositories</div>
+                <div className="keep-latin font-display text-4xl text-accent">{profile.publicRepos}</div>
+                <div className="mt-1 text-xs uppercase tracking-wider text-muted">{t.publicRepos}</div>
               </div>
               <div className="rounded-2xl border border-line bg-surface p-5">
                 <div className="flex items-center gap-2 text-sm font-semibold">
-                  <MapPin size={15} className="text-accent" /> {profile.location}
+                  <MapPin size={15} className="text-accent" /> {tr(profile.location)}
                 </div>
-                <div className="mt-2 text-xs uppercase tracking-wider text-muted">Remote friendly</div>
+                <div className="mt-2 text-xs uppercase tracking-wider text-muted">{t.remote}</div>
               </div>
             </div>
           </motion.div>
@@ -284,24 +312,22 @@ export default function Portfolio() {
       {/* About */}
       <section id="about" className="border-t border-line">
         <div className="mx-auto max-w-6xl px-6 py-28">
-          <SectionHeader index="01" eyebrow="About" title="Building the systems behind the screen." />
+          <SectionHeader index="01" eyebrow={t.about.eyebrow} title={t.about.title} />
 
           <div className="grid gap-8 md:grid-cols-2">
-            <motion.div {...fadeUp} className="rounded-2xl border border-line bg-surface p-8 md:p-10">
-              <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-accent">About me</h3>
-              <p className="text-lg leading-8 text-muted">{profile.about}</p>
-            </motion.div>
-
-            <motion.div
-              {...fadeUp}
-              transition={{ ...fadeUp.transition, delay: 0.1 }}
-              dir="rtl"
-              lang="ar"
-              className="rounded-2xl border border-line bg-surface p-8 font-arabic md:p-10"
-            >
-              <h3 className="mb-4 text-base font-semibold text-accent">نبذة مختصرة</h3>
-              <p className="text-lg leading-9 text-muted">{profile.aboutAr}</p>
-            </motion.div>
+            {aboutCards.map((c, i) => (
+              <motion.div
+                key={c.key}
+                {...fadeUp}
+                transition={{ ...fadeUp.transition, delay: i * 0.1 }}
+                dir={c.dir}
+                lang={c.key}
+                className={`rounded-2xl border border-line bg-surface p-8 md:p-10 ${c.cls}`}
+              >
+                <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-accent">{c.heading}</h3>
+                <p className={`text-lg text-muted ${c.key === 'ar' ? 'leading-9' : 'leading-8'}`}>{c.text}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -309,30 +335,25 @@ export default function Portfolio() {
       {/* Skills */}
       <section id="skills" className="border-t border-line bg-surface/40">
         <div className="mx-auto max-w-6xl px-6 py-28">
-          <SectionHeader
-            index="02"
-            eyebrow="Tech stack"
-            title="Tools I work with."
-            subtitle="Technologies and tools I use to design, build, and secure backend systems."
-          />
+          <SectionHeader index="02" eyebrow={t.skills.eyebrow} title={t.skills.title} subtitle={t.skills.subtitle} />
 
           <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {skillGroups.map((g, i) => {
               const Icon = icons[g.icon];
               return (
                 <motion.div
-                  key={g.title}
+                  key={g.icon}
                   {...fadeUp}
                   transition={{ ...fadeUp.transition, delay: i * 0.08 }}
                   className="bg-bg p-8"
                 >
                   <Icon size={22} className="mb-6 text-accent" strokeWidth={1.5} />
-                  <h3 className="mb-5 font-display text-2xl">{g.title}</h3>
+                  <h3 className="mb-5 font-display text-2xl">{tr(g.title)}</h3>
                   <ul className="space-y-3">
                     {g.items.map((s) => (
                       <li key={s} className="flex items-center gap-3 text-sm text-muted">
-                        <span className="h-1 w-1 rounded-full bg-accent" />
-                        {s}
+                        <span className="h-1 w-1 shrink-0 rounded-full bg-accent" />
+                        <span dir="ltr">{s}</span>
                       </li>
                     ))}
                   </ul>
@@ -346,12 +367,7 @@ export default function Portfolio() {
       {/* Projects */}
       <section id="projects" className="border-t border-line">
         <div className="mx-auto max-w-6xl px-6 py-28">
-          <SectionHeader
-            index="03"
-            eyebrow="Selected work"
-            title="Projects on GitHub."
-            subtitle="Backend systems and web applications from my public repositories."
-          />
+          <SectionHeader index="03" eyebrow={t.projects.eyebrow} title={t.projects.title} subtitle={t.projects.subtitle} />
 
           <div className="grid gap-6 md:grid-cols-2">
             {githubProjects.map((p, i) => (
@@ -366,20 +382,20 @@ export default function Portfolio() {
                 <div className="mb-6 flex items-start justify-between gap-4">
                   <div>
                     <div className="mb-2 flex items-center gap-2 font-mono text-xs text-muted">
-                      <FolderGit2 size={14} /> {p.name}
+                      <FolderGit2 size={14} /> <span dir="ltr">{p.name}</span>
                     </div>
-                    <h3 className="font-display text-3xl leading-tight">{p.title}</h3>
+                    <h3 className="font-display text-3xl leading-tight">{tr(p.title)}</h3>
                   </div>
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-muted transition group-hover:border-accent group-hover:bg-accent group-hover:text-bg">
                     <ArrowUpRight size={18} />
                   </span>
                 </div>
 
-                <p className="mb-8 flex-1 leading-7 text-muted">{p.description}</p>
+                <p className="mb-8 flex-1 leading-7 text-muted">{tr(p.description)}</p>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  {p.tags.map((t) => (
-                    <Tag key={t}>{t}</Tag>
+                  {p.tags.map((tag) => (
+                    <Tag key={tag}>{tag}</Tag>
                   ))}
                 </div>
 
@@ -388,7 +404,9 @@ export default function Portfolio() {
                     <span className="h-2.5 w-2.5 rounded-full" style={{ background: langColor[p.language] }} />
                     {p.language}
                   </span>
-                  <span className="font-mono">Updated {p.updated}</span>
+                  <span className="font-mono">
+                    {t.projects.updated} <span dir="ltr">{p.updated}</span>
+                  </span>
                 </div>
               </motion.a>
             ))}
@@ -396,17 +414,17 @@ export default function Portfolio() {
 
           {/* Other work */}
           <motion.h3 {...fadeUp} className="mb-6 mt-24 font-display text-3xl">
-            More backend work
+            {t.projects.more}
           </motion.h3>
           <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
             {otherProjects.map((p) => (
-              <motion.div key={p.title} {...fadeUp} className="grid gap-4 p-6 md:grid-cols-[1fr_1.4fr] md:gap-10 md:p-8">
-                <h4 className="text-lg font-semibold">{p.title}</h4>
+              <motion.div key={p.title.en} {...fadeUp} className="grid gap-4 p-6 md:grid-cols-[1fr_1.4fr] md:gap-10 md:p-8">
+                <h4 className="text-lg font-semibold">{tr(p.title)}</h4>
                 <div>
-                  <p className="leading-7 text-muted">{p.description}</p>
+                  <p className="leading-7 text-muted">{tr(p.description)}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {p.tags.map((t) => (
-                      <Tag key={t}>{t}</Tag>
+                    {p.tags.map((tag) => (
+                      <Tag key={tag}>{tag}</Tag>
                     ))}
                   </div>
                 </div>
@@ -416,13 +434,14 @@ export default function Portfolio() {
 
           {/* Early repos */}
           <motion.div {...fadeUp} className="mt-16">
-            <h3 className="mb-6 text-sm font-semibold uppercase tracking-wider text-muted">Early front-end repositories</h3>
+            <h3 className="mb-6 text-sm font-semibold uppercase tracking-wider text-muted">{t.projects.early}</h3>
             <div className="flex flex-wrap gap-3">
               {earlyRepos.map((r) => (
                 <a
                   key={r.name}
                   href={r.url}
                   {...external}
+                  dir="ltr"
                   className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 font-mono text-xs text-muted transition hover:border-accent hover:text-accent"
                 >
                   <span className="h-2 w-2 rounded-full" style={{ background: langColor[r.language] }} />
@@ -444,22 +463,20 @@ export default function Portfolio() {
           >
             <div className="pointer-events-none absolute -bottom-32 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-accent/15 blur-3xl" />
             <div className="relative">
-              <div className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent">04 — Contact</div>
+              <div className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-accent">04 — {t.contact.eyebrow}</div>
               <h2 className="mx-auto max-w-2xl font-display text-5xl leading-tight md:text-6xl">
-                Let’s work <span className="italic text-accent">together</span>.
+                {t.contact.titleA} <span className="italic text-accent">{t.contact.titleB}</span>.
               </h2>
-              <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted">
-                Open for backend development opportunities, freelance projects, and collaboration.
-              </p>
+              <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted">{t.contact.text}</p>
               <div className="mt-10 flex flex-wrap justify-center gap-3">
                 <ButtonLink href={profile.github} variant="primary" {...external}>
-                  <GithubIcon size={16} /> GitHub Profile
+                  <GithubIcon size={16} /> {t.githubProfile}
                 </ButtonLink>
                 <ButtonLink href={profile.linkedin} {...external}>
-                  <LinkedinIcon size={16} /> LinkedIn Profile
+                  <LinkedinIcon size={16} /> {t.linkedinProfile}
                 </ButtonLink>
                 <ButtonLink href={profile.cv} download>
-                  <Download size={16} /> Download CV
+                  <Download size={16} /> {t.downloadCv}
                 </ButtonLink>
               </div>
             </div>
@@ -470,7 +487,9 @@ export default function Portfolio() {
       {/* Footer */}
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted md:flex-row">
-          <span>© 2026 {profile.name} — .NET Backend Developer</span>
+          <span>
+            © 2026 {tr(profile.name)} — {t.footer}
+          </span>
           <div className="flex items-center gap-4">
             <a href={profile.github} {...external} aria-label="GitHub" className="transition hover:text-accent">
               <GithubIcon />

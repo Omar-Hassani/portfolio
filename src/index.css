@@ -43,6 +43,35 @@ body {
   background: rgb(var(--accent) / 0.25);
 }
 
+/* Arabic / RTL typography: Arabic script must not be letter-spaced or slanted,
+   and the Latin display serif is swapped for the Arabic sans. */
+[dir='rtl'] body,
+[dir='rtl'] .font-display,
+[dir='rtl'] .font-mono {
+  font-family: 'IBM Plex Sans Arabic', Inter, system-ui, sans-serif;
+}
+[dir='rtl'] .font-display {
+  font-weight: 600;
+}
+[dir='rtl'] * {
+  letter-spacing: 0 !important;
+}
+[dir='rtl'] .italic {
+  font-style: normal;
+}
+[dir='rtl'] .uppercase {
+  text-transform: none;
+}
+/* Elements that stay Latin (monogram, numbers, code card) keep the original fonts. */
+[dir='rtl'] .keep-latin.font-display {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+}
+[dir='rtl'] [dir='ltr'] .font-mono,
+[dir='rtl'] [dir='ltr'].font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
 /* Subtle grain-free grid backdrop for the hero */
 .hero-grid {
   background-image:

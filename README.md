@@ -12,6 +12,7 @@ Personal portfolio of **Omar Hassani**, a Back-End .NET Developer building scala
 - 🌗 **Dark / Light mode**: elegant ink and ivory themes with a champagne-gold accent, also remembered between visits.
 - 💼 **Projects from GitHub**: featured cards for public repositories (e.g. *AutoHub.API*, *LogiChain*, *MedCareCore*, *CarSellingAndRental*) with tech tags and direct repo links.
 - 📄 **Downloadable CV**: one-click download from the hero and contact sections.
+- 💬 **WhatsApp contact**: a floating button (always visible) plus buttons in the contact section and footer that open a chat with a ready-made greeting in the visitor's language.
 - 📱 **Fully responsive**: works on mobile, tablet and desktop, with a mobile navigation menu.
 - ✨ **Subtle animations**: scroll-in transitions powered by Framer Motion.
 
@@ -86,7 +87,7 @@ Personal portfolio of **Omar Hassani**, a Back-End .NET Developer building scala
 └── tailwind.config.js
 ```
 
-To update the site's text or projects, edit **`src/data.js`**. Each text field has an `en` and an `ar` version.
+To update the site's text or projects, edit **`src/data.js`**. Each text field has an `en` and an `ar` version. The WhatsApp number (`profile.whatsapp`, digits only) and the greeting messages (`whatsappGreeting`) are there too.
 
 ---
 
@@ -98,3 +99,4 @@ To update the site's text or projects, edit **`src/data.js`**. Each text field h
 - 💼 Freelance .NET Developer on Upwork
 - GitHub: [@Omar-Hassani](https://github.com/Omar-Hassani)
 - LinkedIn: [omar-hassany](https://www.linkedin.com/in/omar-hassany-261628289)
+- WhatsApp: [+963 962 525 809](https://wa.me/963962525809)

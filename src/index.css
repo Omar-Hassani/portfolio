@@ -2,13 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Reset بسيط */
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
+/* Color tokens (RGB triplets) — light: warm ivory, dark: deep ink. Accent: champagne gold. */
+:root {
+  --bg: 247 245 240;
+  --surface: 255 255 255;
+  --raised: 239 236 229;
+  --ink: 20 23 31;
+  --muted: 92 98 112;
+  --line: 226 221 211;
+  --accent: 140 107 47;
+  color-scheme: light;
 }
 
-/* Smooth scroll */
+.dark {
+  --bg: 11 13 18;
+  --surface: 17 20 27;
+  --raised: 24 28 37;
+  --ink: 236 232 225;
+  --muted: 145 151 166;
+  --line: 35 40 52;
+  --accent: 201 168 106;
+  color-scheme: dark;
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+  font-family: Inter, 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.25);
+}
+
+/* Subtle grain-free grid backdrop for the hero */
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(var(--line) / 0.6) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--line) / 0.6) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%);
 }

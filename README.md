@@ -10,10 +10,11 @@ Personal portfolio of **Omar Hassani**, a Back-End .NET Developer building scala
 
 - 🌐 **Arabic / English**: one-click language switch with full right-to-left (RTL) layout; the choice is remembered.
 - 🌗 **Dark / Light mode**: elegant ink and ivory themes with a champagne-gold accent, also remembered between visits.
-- 💼 **Projects from GitHub**: featured cards for public repositories (e.g. *AutoHub.API*, *LogiChain*, *MedCareCore*, *CarSellingAndRental*) with tech tags and direct repo links.
+- 💼 **Featured projects with case studies**: eight GitHub projects, each with a card and a details window: screenshot gallery (keyboard navigation), overview, key features, architecture, tech stack, target users and a link to the source code. Projects without screenshots get an illustrated cover.
 - 📄 **Downloadable CV**: one-click download from the hero and contact sections.
 - 💬 **WhatsApp contact**: a floating button (always visible) plus buttons in the contact section and footer that open a chat with a ready-made greeting in the visitor's language.
 - 📱 **Fully responsive**: works on mobile, tablet and desktop, with a mobile navigation menu.
+- ⚡ **Optimized images**: project screenshots are served as WebP and lazy-loaded.
 - ✨ **Subtle animations**: scroll-in transitions powered by Framer Motion.
 
 ---
@@ -29,6 +30,21 @@ Personal portfolio of **Omar Hassani**, a Back-End .NET Developer building scala
 | Fonts | Google Fonts: Instrument Serif, Inter, IBM Plex Sans Arabic, JetBrains Mono |
 | Build tool | [Vite](https://vitejs.dev/) |
 | Linting | ESLint |
+
+---
+
+## 🗂️ Featured Projects
+
+| Project | Field | Stack |
+|---|---|---|
+| [Dar — Real Estate Marketplace](https://github.com/Omar-Hassani/dar-real-estate) | Real estate | ASP.NET Core 9 API, Angular 21, SignalR, Hangfire |
+| [IronForge Gym Platform](https://github.com/Omar-Hassani/IronForge-Gym) | Fitness | ASP.NET Core 9 API, Angular 21, Tailwind CSS 4 |
+| [CarHub — Car Sales & Rental](https://github.com/Omar-Hassani/CarSellingAndRental) | Automotive | ASP.NET Core MVC (.NET 9), EF Core, AI features |
+| [AutoHub API](https://github.com/Omar-Hassani/AutoHub.API) | Automotive | ASP.NET Core (.NET 10) REST API, JWT, Docker |
+| [LogiChain](https://github.com/Omar-Hassani/LogiChain) | Logistics | ASP.NET Core 8 MVC, SignalR, Leaflet |
+| [MedCareCore](https://github.com/Omar-Hassani/MedCareCore) | Healthcare | ASP.NET Core MVC (.NET 8), EF Core |
+| [Water Treatment System](https://github.com/Omar-Hassani/WaterTreatmentSystem) | Industrial | ASP.NET Core MVC (.NET 10), xUnit |
+| [E-Commerce Store](https://github.com/Omar-Hassani/E-Commerce) | E-commerce | ASP.NET Core MVC, Repository + Unit of Work |
 
 ---
 
@@ -77,17 +93,27 @@ Personal portfolio of **Omar Hassani**, a Back-End .NET Developer building scala
 
 ```
 ├── public/
-│   └── Omar-Hassani-CV.pdf   # CV served for download
+│   ├── Omar-Hassani-CV.pdf   # CV served for download
+│   └── projects/             # Project screenshots (WebP)
 ├── src/
-│   ├── App.jsx               # Page layout and components
-│   ├── data.js               # All content (English + Arabic): profile, skills, projects
+│   ├── App.jsx               # Page layout
+│   ├── components/
+│   │   ├── Projects.jsx      # Projects section: cards, covers, details window
+│   │   ├── common.jsx        # Shared UI (section header, tags)
+│   │   └── icons.jsx         # GitHub / LinkedIn / WhatsApp icons
+│   ├── data.js               # Site content (English + Arabic): UI text, profile, skills
+│   ├── projects.js           # Featured projects content (English + Arabic)
+│   ├── motion.js             # Shared animation settings
 │   ├── index.css             # Theme colors (light/dark) and RTL typography
 │   └── main.jsx              # Entry point
 ├── index.html
+├── netlify.toml              # Netlify build settings
 └── tailwind.config.js
 ```
 
-To update the site's text or projects, edit **`src/data.js`**. Each text field has an `en` and an `ar` version. The WhatsApp number (`profile.whatsapp`, digits only) and the greeting messages (`whatsappGreeting`) are there too.
+- **Site text** (UI labels, profile, skills, WhatsApp number and greeting): edit **`src/data.js`**.
+- **Projects**: edit **`src/projects.js`**. Each text field has an `en` and an `ar` version.
+- **Adding screenshots to a project**: put WebP images in `public/projects/<id>/` and list them in that project's `images` array. The first image is used on the card.
 
 ---
 

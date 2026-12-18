@@ -28,9 +28,8 @@ export const ui = {
     projects: {
       eyebrow: 'Selected work',
       title: 'Featured projects.',
-      subtitle: 'Eight production-style systems from my GitHub — from real-estate marketplaces to REST APIs. Open any project for the full case study.',
+      subtitle: 'Nine production-style systems from my GitHub — from real-estate marketplaces to REST APIs. Open any project for the full case study.',
       updated: 'Updated',
-      more: 'More backend work',
       early: 'Other repositories',
       details: 'View details',
       code: 'Source code',
@@ -76,9 +75,8 @@ export const ui = {
     projects: {
       eyebrow: 'أعمال مختارة',
       title: 'مشاريع مختارة.',
-      subtitle: 'ثمانية أنظمة متكاملة من حسابي على GitHub، من منصات العقارات إلى REST APIs. افتح أي مشروع لقراءة تفاصيله كاملة.',
+      subtitle: 'تسعة أنظمة متكاملة من حسابي على GitHub، من منصات العقارات إلى REST APIs. افتح أي مشروع لقراءة تفاصيله كاملة.',
       updated: 'آخر تحديث',
-      more: 'أعمال Backend أخرى',
       early: 'مستودعات أخرى',
       details: 'عرض التفاصيل',
       code: 'الكود المصدري',
@@ -129,24 +127,4 @@ export const skillGroups = [
   { title: { en: 'Data', ar: 'قواعد البيانات' }, icon: 'Database', items: ['Entity Framework', 'SQL Server'] },
   { title: { en: 'Security', ar: 'الحماية' }, icon: 'ShieldCheck', items: ['Identity', 'JWT'] },
   { title: { en: 'Tools & Web', ar: 'أدوات وويب' }, icon: 'Wrench', items: ['Git & GitHub', 'HTML & CSS & JS'] },
-];
-
-// Other backend work (no public repository).
-export const otherProjects = [
-  {
-    title: { en: 'Enterprise API System', ar: 'نظام API للمؤسسات' },
-    description: {
-      en: 'Scalable ASP.NET Core Web API project with clean architecture and JWT authentication.',
-      ar: 'مشروع ASP.NET Core Web API قابل للتوسع مبني وفق Clean Architecture مع مصادقة JWT.',
-    },
-    tags: ['ASP.NET Core', 'SQL Server', 'Entity Framework'],
-  },
-  {
-    title: { en: 'Task Management System', ar: 'نظام إدارة المهام' },
-    description: {
-      en: 'RESTful API for task management with authentication and role-based authorization.',
-      ar: 'RESTful API لإدارة المهام مع المصادقة والصلاحيات حسب الدور.',
-    },
-    tags: ['Web API', 'Entity Framework', 'JWT'],
-  },
 ];

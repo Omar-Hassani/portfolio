@@ -2,15 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowUpRight, X, ChevronLeft, ChevronRight, Home, Dumbbell, Car, Braces, Truck,
-  Stethoscope, Droplets, ShoppingBag, Users, Layers, Check, Images,
+  Stethoscope, Droplets, ShoppingBag, Wrench, Users, Layers, Check, Images,
 } from 'lucide-react';
 import { featuredProjects, otherRepos } from '../projects';
-import { otherProjects } from '../data';
 import { fadeUp } from '../motion';
 import { SectionHeader, Tag } from './common';
 import { GithubIcon } from './icons';
 
-const projectIcons = { Home, Dumbbell, Car, Braces, Truck, Stethoscope, Droplets, ShoppingBag };
+const projectIcons = { Home, Dumbbell, Car, Braces, Truck, Stethoscope, Droplets, ShoppingBag, Wrench };
 
 const langColor = { 'C#': '#7FA36B', HTML: '#D9824B', JavaScript: '#D8C04A', CSS: '#6C8EBF' };
 
@@ -93,7 +92,7 @@ function ProjectCover({ p, large = false }) {
       </div>
       {/* Category icon badge */}
       <div
-        className="absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-lg rtl:left-4 rtl:right-auto"
+        className="absolute bottom-4 right-4 flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-lg"
         style={{ background: p.accent }}
       >
         <Icon size={22} strokeWidth={1.75} />
@@ -470,7 +469,8 @@ export default function ProjectsSection({ lang, t, tr }) {
   const [openId, setOpenId] = useState(null);
   const close = useCallback(() => setOpenId(null), []);
   const open = featuredProjects.find((p) => p.id === openId);
-  const [first, second, ...rest] = featuredProjects;
+  const featured = featuredProjects.slice(0, 3);
+  const rest = featuredProjects.slice(3);
 
   return (
     <section id="projects" className="border-t border-line">
@@ -478,7 +478,7 @@ export default function ProjectsSection({ lang, t, tr }) {
         <SectionHeader index="03" eyebrow={t.projects.eyebrow} title={t.projects.title} subtitle={t.projects.subtitle} />
 
         <div className="space-y-8">
-          {[first, second].map((p, i) => (
+          {featured.map((p, i) => (
             <FeaturedRow key={p.id} p={p} index={i} lang={lang} tr={tr} t={t} onOpen={setOpenId} />
           ))}
         </div>
@@ -489,28 +489,8 @@ export default function ProjectsSection({ lang, t, tr }) {
           ))}
         </div>
 
-        {/* Other work */}
-        <motion.h3 {...fadeUp} className="mb-6 mt-24 font-display text-3xl">
-          {t.projects.more}
-        </motion.h3>
-        <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
-          {otherProjects.map((p) => (
-            <motion.div key={p.title.en} {...fadeUp} className="grid gap-4 p-6 md:grid-cols-[1fr_1.4fr] md:gap-10 md:p-8">
-              <h4 className="text-lg font-semibold">{tr(p.title)}</h4>
-              <div>
-                <p className="leading-7 text-muted">{tr(p.description)}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {p.tags.map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
         {/* Other repositories */}
-        <motion.div {...fadeUp} className="mt-16">
+        <motion.div {...fadeUp} className="mt-20">
           <h3 className="mb-6 text-sm font-semibold uppercase tracking-wider text-muted">{t.projects.early}</h3>
           <div className="flex flex-wrap gap-3">
             {otherRepos.map((r) => (

@@ -10,7 +10,7 @@ Personal portfolio of **Omar Hassani**, a Back-End .NET Developer building scala
 
 - 🌐 **Arabic / English**: one-click language switch with full right-to-left (RTL) layout; the choice is remembered.
 - 🌗 **Dark / Light mode**: elegant ink and ivory themes with a champagne-gold accent, also remembered between visits.
-- 💼 **Featured projects with case studies**: eight GitHub projects, each with a card and a details window: screenshot gallery (keyboard navigation), overview, key features, architecture, tech stack, target users and a link to the source code. Projects without screenshots get an illustrated cover.
+- 💼 **Featured projects with case studies**: nine GitHub projects, each with a card and a details window: screenshot gallery (keyboard navigation), overview, key features, architecture, tech stack, target users and a link to the source code. Screenshots come from each repository's `docs/screenshots` folder; a project without screenshots (the AutoHub API) gets an illustrated cover.
 - 📄 **Downloadable CV**: one-click download from the hero and contact sections.
 - 💬 **WhatsApp contact**: a floating button (always visible) plus buttons in the contact section and footer that open a chat with a ready-made greeting in the visitor's language.
 - 📱 **Fully responsive**: works on mobile, tablet and desktop, with a mobile navigation menu.
@@ -39,12 +39,13 @@ Personal portfolio of **Omar Hassani**, a Back-End .NET Developer building scala
 |---|---|---|
 | [Dar — Real Estate Marketplace](https://github.com/Omar-Hassani/dar-real-estate) | Real estate | ASP.NET Core 9 API, Angular 21, SignalR, Hangfire |
 | [IronForge Gym Platform](https://github.com/Omar-Hassani/IronForge-Gym) | Fitness | ASP.NET Core 9 API, Angular 21, Tailwind CSS 4 |
-| [CarHub — Car Sales & Rental](https://github.com/Omar-Hassani/CarSellingAndRental) | Automotive | ASP.NET Core MVC (.NET 9), EF Core, AI features |
-| [AutoHub API](https://github.com/Omar-Hassani/AutoHub.API) | Automotive | ASP.NET Core (.NET 10) REST API, JWT, Docker |
+| [CarHub — Car Sales & Rental](https://github.com/Omar-Hassani/CarSellingAndRental) | Automotive | ASP.NET Core MVC (.NET 7), online deposits, local AI (Ollama) |
+| [Home Services Marketplace](https://github.com/Omar-Hassani/HomeServices) | Services | ASP.NET Core MVC (.NET 9), EF Core 9, SQL Server |
 | [LogiChain](https://github.com/Omar-Hassani/LogiChain) | Logistics | ASP.NET Core 8 MVC, SignalR, Leaflet |
 | [MedCareCore](https://github.com/Omar-Hassani/MedCareCore) | Healthcare | ASP.NET Core MVC (.NET 8), EF Core |
 | [Water Treatment System](https://github.com/Omar-Hassani/WaterTreatmentSystem) | Industrial | ASP.NET Core MVC (.NET 10), xUnit |
 | [E-Commerce Store](https://github.com/Omar-Hassani/E-Commerce) | E-commerce | ASP.NET Core MVC, Repository + Unit of Work |
+| [AutoHub API](https://github.com/Omar-Hassani/AutoHub.API) | Automotive | ASP.NET Core (.NET 10) REST API, JWT, Docker |
 
 ---
 

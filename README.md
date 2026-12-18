@@ -2,7 +2,7 @@
 
 Personal portfolio of **Omar Hassani**, a Back-End .NET Developer building scalable Web APIs with ASP.NET Core, C#, Entity Framework and SQL Server.
 
-🔗 **Live site:** [omar-hassani-portfolio.netlify.app](https://omar-hassani-portfolio.netlify.app/)
+🔗 **Live site:** [omar-hassani-portfolio-v2.netlify.app](https://omar-hassani-portfolio-v2.netlify.app/)
 
 ---
 

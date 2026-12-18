@@ -2,67 +2,17 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Sun, Moon, Download, ArrowUpRight, MapPin, Menu, X,
-  Server, Database, ShieldCheck, Wrench, FolderGit2,
+  Server, Database, ShieldCheck, Wrench,
 } from 'lucide-react';
-import { ui, profile, skillGroups, githubProjects, otherProjects, earlyRepos } from './data';
+import { ui, profile, skillGroups } from './data';
+import { fadeUp } from './motion';
+import { SectionHeader } from './components/common';
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from './components/icons';
+import ProjectsSection from './components/Projects';
 
 const icons = { Server, Database, ShieldCheck, Wrench };
 
-const langColor = {
-  'C#': '#7FA36B',
-  HTML: '#D9824B',
-  JavaScript: '#D8C04A',
-  CSS: '#6C8EBF',
-};
-
-const GithubIcon = ({ size = 18 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-  </svg>
-);
-
-const LinkedinIcon = ({ size = 18 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
-  </svg>
-);
-
-const WhatsappIcon = ({ size = 18 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.05 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36A9.43 9.43 0 0 1 2.56 12c0-5.22 4.25-9.47 9.49-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.23-4.25 9.48-9.47 9.48Zm8.06-17.55A11.32 11.32 0 0 0 12.05.6C5.77.6.66 5.71.66 12c0 2.01.52 3.97 1.52 5.7L.56 23.4l5.83-1.53a11.37 11.37 0 0 0 5.65 1.44h.01c6.28 0 11.39-5.11 11.39-11.4 0-3.04-1.18-5.9-3.33-8.06Z" />
-  </svg>
-);
-
-const fadeUp = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-60px' },
-  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-};
-
 const navKeys = ['about', 'skills', 'projects', 'contact'];
-
-function SectionHeader({ index, eyebrow, title, subtitle }) {
-  return (
-    <motion.div {...fadeUp} className="mb-14 max-w-2xl">
-      <div className="mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-accent">
-        <span>{index}</span>
-        <span className="h-px w-10 bg-accent/50" />
-        <span>{eyebrow}</span>
-      </div>
-      <h2 className="font-display text-4xl leading-tight md:text-5xl">{title}</h2>
-      {subtitle && <p className="mt-4 text-lg leading-relaxed text-muted">{subtitle}</p>}
-    </motion.div>
-  );
-}
-
-function Tag({ children }) {
-  return (
-    <span dir="ltr" className="rounded-full border border-line bg-raised/60 px-3 py-1 text-xs font-medium text-muted">
-      {children}
-    </span>
-  );
-}
 
 function ButtonLink({ href, children, variant = 'ghost', ...rest }) {
   const base =
@@ -372,94 +322,7 @@ export default function Portfolio() {
       </section>
 
       {/* Projects */}
-      <section id="projects" className="border-t border-line">
-        <div className="mx-auto max-w-6xl px-6 py-28">
-          <SectionHeader index="03" eyebrow={t.projects.eyebrow} title={t.projects.title} subtitle={t.projects.subtitle} />
-
-          <div className="grid gap-6 md:grid-cols-2">
-            {githubProjects.map((p, i) => (
-              <motion.a
-                key={p.name}
-                href={p.url}
-                {...external}
-                {...fadeUp}
-                transition={{ ...fadeUp.transition, delay: (i % 2) * 0.08 }}
-                className="group flex flex-col rounded-2xl border border-line bg-surface p-8 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-black/5"
-              >
-                <div className="mb-6 flex items-start justify-between gap-4">
-                  <div>
-                    <div className="mb-2 flex items-center gap-2 font-mono text-xs text-muted">
-                      <FolderGit2 size={14} /> <span dir="ltr">{p.name}</span>
-                    </div>
-                    <h3 className="font-display text-3xl leading-tight">{tr(p.title)}</h3>
-                  </div>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-muted transition group-hover:border-accent group-hover:bg-accent group-hover:text-bg">
-                    <ArrowUpRight size={18} />
-                  </span>
-                </div>
-
-                <p className="mb-8 flex-1 leading-7 text-muted">{tr(p.description)}</p>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  {p.tags.map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
-                  ))}
-                </div>
-
-                <div className="mt-6 flex items-center justify-between border-t border-line pt-5 text-xs text-muted">
-                  <span className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full" style={{ background: langColor[p.language] }} />
-                    {p.language}
-                  </span>
-                  <span className="font-mono">
-                    {t.projects.updated} <span dir="ltr">{p.updated}</span>
-                  </span>
-                </div>
-              </motion.a>
-            ))}
-          </div>
-
-          {/* Other work */}
-          <motion.h3 {...fadeUp} className="mb-6 mt-24 font-display text-3xl">
-            {t.projects.more}
-          </motion.h3>
-          <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
-            {otherProjects.map((p) => (
-              <motion.div key={p.title.en} {...fadeUp} className="grid gap-4 p-6 md:grid-cols-[1fr_1.4fr] md:gap-10 md:p-8">
-                <h4 className="text-lg font-semibold">{tr(p.title)}</h4>
-                <div>
-                  <p className="leading-7 text-muted">{tr(p.description)}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {p.tags.map((tag) => (
-                      <Tag key={tag}>{tag}</Tag>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Early repos */}
-          <motion.div {...fadeUp} className="mt-16">
-            <h3 className="mb-6 text-sm font-semibold uppercase tracking-wider text-muted">{t.projects.early}</h3>
-            <div className="flex flex-wrap gap-3">
-              {earlyRepos.map((r) => (
-                <a
-                  key={r.name}
-                  href={r.url}
-                  {...external}
-                  dir="ltr"
-                  className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 font-mono text-xs text-muted transition hover:border-accent hover:text-accent"
-                >
-                  <span className="h-2 w-2 rounded-full" style={{ background: langColor[r.language] }} />
-                  {r.name}
-                  <ArrowUpRight size={12} />
-                </a>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <ProjectsSection lang={lang} t={t} tr={tr} />
 
       {/* Contact */}
       <section id="contact" className="border-t border-line">

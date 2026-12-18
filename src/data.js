@@ -27,11 +27,23 @@ export const ui = {
     },
     projects: {
       eyebrow: 'Selected work',
-      title: 'Projects on GitHub.',
-      subtitle: 'Backend systems and web applications from my public repositories.',
+      title: 'Featured projects.',
+      subtitle: 'Eight production-style systems from my GitHub — from real-estate marketplaces to REST APIs. Open any project for the full case study.',
       updated: 'Updated',
       more: 'More backend work',
-      early: 'Early front-end repositories',
+      early: 'Other repositories',
+      details: 'View details',
+      code: 'Source code',
+      overview: 'Overview',
+      features: 'Key features',
+      architecture: 'Architecture',
+      stack: 'Tech stack',
+      roles: 'Built for',
+      screenshots: 'Screenshots',
+      close: 'Close',
+      prev: 'Previous image',
+      next: 'Next image',
+      noShots: 'Illustration — no screenshots in this repository yet.',
     },
     contact: {
       eyebrow: 'Contact',
@@ -63,11 +75,23 @@ export const ui = {
     },
     projects: {
       eyebrow: 'أعمال مختارة',
-      title: 'مشاريعي على GitHub.',
-      subtitle: 'أنظمة Backend وتطبيقات ويب من مستودعاتي العامة.',
+      title: 'مشاريع مختارة.',
+      subtitle: 'ثمانية أنظمة متكاملة من حسابي على GitHub، من منصات العقارات إلى REST APIs. افتح أي مشروع لقراءة تفاصيله كاملة.',
       updated: 'آخر تحديث',
       more: 'أعمال Backend أخرى',
-      early: 'مستودعات Front-end سابقة',
+      early: 'مستودعات أخرى',
+      details: 'عرض التفاصيل',
+      code: 'الكود المصدري',
+      overview: 'نظرة عامة',
+      features: 'أبرز الميزات',
+      architecture: 'البنية المعمارية',
+      stack: 'التقنيات المستخدمة',
+      roles: 'المستخدمون',
+      screenshots: 'صور من المشروع',
+      close: 'إغلاق',
+      prev: 'الصورة السابقة',
+      next: 'الصورة التالية',
+      noShots: 'صورة توضيحية — لا توجد لقطات شاشة في هذا المستودع بعد.',
     },
     contact: {
       eyebrow: 'تواصل',
@@ -97,7 +121,7 @@ export const profile = {
   aboutEn:
     'Passionate backend developer specialized in building secure, scalable, and high-performance backend systems using modern .NET technologies.',
   aboutAr: `مطور Backend متخصص في تقنيات ${NET}، أمتلك خبرة في بناء Web APIs وتطوير تطبيقات احترافية باستخدام ASP.NET Core وEntity Framework وSQL Server، مع التركيز على بناء أنظمة قابلة للتوسع واتباع مبادئ Clean Code وSoftware Architecture الحديثة.`,
-  publicRepos: 14,
+  publicRepos: 16,
 };
 
 export const skillGroups = [
@@ -106,100 +130,6 @@ export const skillGroups = [
   { title: { en: 'Security', ar: 'الحماية' }, icon: 'ShieldCheck', items: ['Identity', 'JWT'] },
   { title: { en: 'Tools & Web', ar: 'أدوات وويب' }, icon: 'Wrench', items: ['Git & GitHub', 'HTML & CSS & JS'] },
 ];
-
-const repo = (name) => `https://github.com/Omar-Hassani/${name}`;
-
-// Featured: public GitHub repositories with descriptions.
-export const githubProjects = [
-  {
-    name: 'CarSellingAndRental',
-    title: { en: 'Car Selling & Rental', ar: 'منصة بيع وتأجير السيارات' },
-    description: {
-      en: 'Car selling & rental web app built with ASP.NET Core MVC (.NET 9), EF Core, SQLite and Bootstrap 5 — ready-to-run demo data included.',
-      ar: 'تطبيق ويب لبيع وتأجير السيارات مبني بـ ASP.NET Core MVC (‎.NET 9‎) وEF Core وSQLite وBootstrap 5، مع بيانات تجريبية جاهزة للتشغيل.',
-    },
-    tags: ['ASP.NET Core MVC', '.NET 9', 'EF Core', 'SQLite', 'Bootstrap 5'],
-    language: 'C#',
-    updated: '2026-11',
-  },
-  {
-    name: 'HomeServices',
-    title: { en: 'Home Services Platform', ar: 'منصة الخدمات المنزلية' },
-    description: {
-      en: 'A modern Arabic platform connecting customers with trusted home service professionals for repairs, maintenance, cleaning, and more.',
-      ar: 'منصة عربية حديثة تربط العملاء بمقدّمي خدمات منزلية موثوقين للإصلاح والصيانة والتنظيف وغيرها.',
-    },
-    tags: ['ASP.NET Core', 'Arabic UI', 'Booking'],
-    language: 'C#',
-    updated: '2026-10',
-  },
-  {
-    name: 'AutoHub.API',
-    title: { en: 'AutoHub API', ar: 'AutoHub API' },
-    description: {
-      en: 'Production-ready .NET 8 Web API for automotive dealership management: Identity with JWT, role-based access (Admin/Dealer/Customer), dynamic query filtering, image management, Unit of Work and AutoMapper.',
-      ar: 'Web API جاهز للإنتاج بـ ‎.NET 8‎ لإدارة معارض السيارات: Identity مع JWT، صلاحيات حسب الدور (مدير/تاجر/عميل)، فلترة ديناميكية للاستعلامات، إدارة الصور، Unit of Work وAutoMapper.',
-    },
-    tags: ['.NET 8', 'Web API', 'JWT', 'RBAC', 'AutoMapper'],
-    language: 'C#',
-    updated: '2026-09',
-  },
-  {
-    name: 'LogiChain',
-    title: { en: 'LogiChain', ar: 'LogiChain' },
-    description: {
-      en: 'Logistics & shipment management web app with real-time vehicle telemetry tracking using SignalR, automated SMTP notifications, and driver/client management portals.',
-      ar: 'تطبيق ويب لإدارة الخدمات اللوجستية والشحنات مع تتبّع لحظي للمركبات باستخدام SignalR، وإشعارات بريد تلقائية عبر SMTP، وبوابات لإدارة السائقين والعملاء.',
-    },
-    tags: ['.NET', 'SignalR', 'SMTP', 'Real-time'],
-    language: 'C#',
-    updated: '2026-09',
-  },
-  {
-    name: 'MedCareCore',
-    title: { en: 'MedCareCore', ar: 'MedCareCore' },
-    description: {
-      en: 'Clinical examination & medical records application with asynchronous background processing for automated notifications and secure encrypted file uploads.',
-      ar: 'تطبيق للفحوصات السريرية والسجلات الطبية مع معالجة غير متزامنة في الخلفية للإشعارات التلقائية، ورفع ملفات آمن ومشفّر.',
-    },
-    tags: ['.NET Core', 'EF Core', 'SQL Server', 'Background jobs'],
-    language: 'C#',
-    updated: '2026-06',
-  },
-  {
-    name: 'E-Commerce',
-    title: { en: 'E-Commerce Platform', ar: 'منصة تجارة إلكترونية' },
-    description: {
-      en: 'E-commerce platform built with .NET Core MVC, SQL Server and EF Core, using the Repository and Unit of Work patterns for data persistence.',
-      ar: `منصة تجارة إلكترونية مبنية بـ ${NET} Core MVC وSQL Server وEF Core، باستخدام نمطَي Repository وUnit of Work لإدارة البيانات.`,
-    },
-    tags: ['.NET Core MVC', 'SQL Server', 'Repository', 'Unit of Work'],
-    language: 'C#',
-    updated: '2026-06',
-  },
-  {
-    name: 'WaterTreatmentSystem',
-    title: { en: 'Water Treatment System', ar: 'نظام إدارة محطات معالجة المياه' },
-    description: {
-      en: 'Industrial management platform for RO & UF water plants, featuring real-time analytics, ISO 9001 compliance, and dual-currency budgeting.',
-      ar: 'منصة إدارة صناعية لمحطات معالجة المياه (RO وUF)، تتضمن تحليلات لحظية، والتوافق مع ISO 9001، وإعداد ميزانيات بعملتين.',
-    },
-    tags: ['ASP.NET Core MVC', 'Entity Framework', 'ISO 9001'],
-    language: 'HTML',
-    updated: '2026-06',
-  },
-  {
-    name: 'RepositoryPattrenProject',
-    title: { en: 'Repository Pattern API', ar: 'تطبيق Repository Pattern' },
-    description: {
-      en: 'A project explaining the Repository Pattern and how to apply it in an ASP.NET Core API.',
-      ar: 'مشروع يشرح نمط Repository وكيفية تطبيقه في ASP.NET Core API.',
-    },
-    tags: ['Web API', 'Repository Pattern'],
-    language: 'C#',
-    updated: '2026-04',
-  },
-].map((p) => ({ ...p, url: repo(p.name) }));
 
 // Other backend work (no public repository).
 export const otherProjects = [
@@ -219,30 +149,4 @@ export const otherProjects = [
     },
     tags: ['Web API', 'Entity Framework', 'JWT'],
   },
-  {
-    title: { en: 'Shared Housing Real Estate API', ar: 'API لمنصة السكن المشترك والعقارات' },
-    description: {
-      en: 'Backend API for a shared housing and real estate platform: property listings, room rentals, authentication, booking management and role-based access control.',
-      ar: 'واجهة Backend لمنصة سكن مشترك وعقارات: عرض العقارات، تأجير الغرف، المصادقة، إدارة الحجوزات، والتحكم بالصلاحيات حسب الدور.',
-    },
-    tags: ['ASP.NET Core Web API', 'EF', 'SQL Server', 'JWT', 'Identity'],
-  },
-  {
-    title: { en: 'Gym & Fitness Management API', ar: 'API لإدارة النوادي الرياضية' },
-    description: {
-      en: 'Contributed to scalable backend APIs for a gym platform: workout programs, muscle-building plans, memberships, trainer scheduling and progress tracking.',
-      ar: 'شاركت في بناء واجهات Backend قابلة للتوسع لمنصة نادٍ رياضي: برامج التمارين، خطط بناء العضلات، الاشتراكات، جدولة المدربين، وتتبّع تقدّم المستخدمين.',
-    },
-    tags: ['ASP.NET Core Web API', 'EF', 'SQL Server', 'JWT', 'Identity'],
-  },
 ];
-
-// Early front-end repositories.
-export const earlyRepos = [
-  { name: 'portfolio', language: 'JavaScript', url: 'https://omar-hassani-portfolio.netlify.app/' },
-  { name: 'dream_nest-main-frontend', language: 'JavaScript' },
-  { name: 'MangmentHosbital', language: 'JavaScript' },
-  { name: 'Invoice', language: 'JavaScript' },
-  { name: 'login_Register', language: 'CSS' },
-  { name: 'Profile', language: 'HTML' },
-].map((r) => ({ ...r, url: r.url || repo(r.name) }));

@@ -110,7 +110,7 @@ export const profile = {
   github: 'https://github.com/Omar-Hassani',
   linkedin: 'https://www.linkedin.com/in/omar-hassany-261628289',
   whatsapp: '963962525809', // +963 962 525 809, digits only for wa.me
-  cv: '/Omar-Hassani-CV.pdf',
+  cv: { en: '/Omar-Hassani-CV.pdf', ar: '/Omar-Hassani-CV-ar.pdf' },
   intro: {
     en: '.NET Backend Developer with experience building scalable web APIs and enterprise-grade applications using ASP.NET Core, Entity Framework, SQL Server, and modern software architecture principles.',
     ar: `مطوّر Backend بتقنيات ${NET}، أمتلك خبرة في بناء Web APIs قابلة للتوسع وتطبيقات احترافية باستخدام ASP.NET Core وEntity Framework وSQL Server ومبادئ هندسة البرمجيات الحديثة.`,

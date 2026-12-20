@@ -202,7 +202,7 @@ export default function Portfolio() {
               <ButtonLink href="#projects" variant="primary">
                 {t.viewProjects} <ArrowUpRight size={16} />
               </ButtonLink>
-              <ButtonLink href={profile.cv} download>
+              <ButtonLink href={profile.cv[lang]} download>
                 <Download size={16} /> {t.downloadCv}
               </ButtonLink>
               <ButtonLink href={profile.github} {...external}>
@@ -352,7 +352,7 @@ export default function Portfolio() {
                 <ButtonLink href={profile.linkedin} {...external}>
                   <LinkedinIcon size={16} /> {t.linkedinProfile}
                 </ButtonLink>
-                <ButtonLink href={profile.cv} download>
+                <ButtonLink href={profile.cv[lang]} download>
                   <Download size={16} /> {t.downloadCv}
                 </ButtonLink>
               </div>

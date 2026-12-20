@@ -11,7 +11,7 @@ Personal portfolio of **Omar Hassani**, a Back-End .NET Developer building scala
 - 🌐 **Arabic / English**: one-click language switch with full right-to-left (RTL) layout; the choice is remembered.
 - 🌗 **Dark / Light mode**: elegant ink and ivory themes with a champagne-gold accent, also remembered between visits.
 - 💼 **Featured projects with case studies**: nine GitHub projects, each with a card and a details window: screenshot gallery (keyboard navigation), overview, key features, architecture, tech stack, target users and a link to the source code. Screenshots come from each repository's `docs/screenshots` folder; a project without screenshots (the AutoHub API) gets an illustrated cover.
-- 📄 **Downloadable CV**: one-click download from the hero and contact sections.
+- 📄 **Downloadable CV in two languages**: one-click download from the hero and contact sections. The English CV is served in English mode, and the Arabic CV in Arabic mode.
 - 💬 **WhatsApp contact**: a floating button (always visible) plus buttons in the contact section and footer that open a chat with a ready-made greeting in the visitor's language.
 - 📱 **Fully responsive**: works on mobile, tablet and desktop, with a mobile navigation menu.
 - ⚡ **Optimized images**: project screenshots are served as WebP and lazy-loaded.
@@ -94,7 +94,8 @@ Personal portfolio of **Omar Hassani**, a Back-End .NET Developer building scala
 
 ```
 ├── public/
-│   ├── Omar-Hassani-CV.pdf   # CV served for download
+│   ├── Omar-Hassani-CV.pdf   # English CV (served in English mode)
+│   ├── Omar-Hassani-CV-ar.pdf # Arabic CV (served in Arabic mode)
 │   └── projects/             # Project screenshots (WebP)
 ├── src/
 │   ├── App.jsx               # Page layout
